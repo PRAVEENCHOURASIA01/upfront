@@ -11,7 +11,7 @@ const UPI = '9301650119@ybl';
 const NAMES = { mac: 'Mac', windows: 'Windows', deb: 'Ubuntu and Debian', linux: 'other Linux' };
 const NEEDS = {
   mac: 'Free, with no account. Needs macOS 13 or newer.',
-  windows: 'Free, with no account. Needs 64-bit Windows 10 or 11.',
+  windows: 'Free, with no account. Needs Windows 10 or 11 on Intel or AMD x64.',
   deb: 'Free, with no account. Needs Ubuntu 24.04 or Debian 13, or newer.',
   linux: 'Free, with no account. Needs a 64-bit Intel or AMD system from 2024 or newer.',
   phone: 'Upfront is free and needs no account. It runs on Mac, Windows and Linux computers, not on phones or tablets.',
