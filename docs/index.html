@@ -247,23 +247,24 @@
       <p><a class="button" data-get="mac" href="https://github.com/PRAVEENCHOURASIA01/upfront/releases/latest/download/Upfront-Mac.dmg">Download for Mac</a></p>
       <ol>
         <li>Open <b>Upfront-Mac.dmg</b> and drag Upfront into Applications.</li>
-        <li>Open Upfront. macOS will block it the first time.</li>
-        <li>Go to <b>System Settings &gt; Privacy &amp; Security</b>, click <b>Open Anyway</b> and enter your password.</li>
-        <li>If Upfront asks to use a folder, click <b>Allow</b>.</li>
+        <li>Open Upfront. This build has no Apple Developer ID. Stop on damage, malware or policy alerts.</li>
+        <li>Only if you trust the download and the developer is unverified, go to <b>System Settings &gt; Privacy &amp; Security</b>, click <b>Open Anyway</b> and enter your password.</li>
+        <li>Allow access only to folders you want to use.</li>
       </ol>
     </article>
     <article class="card system" data-for="windows">
       <h3>Windows</h3>
-      <p class="needs">Needs 64-bit Windows 10 or 11.</p>
+      <p class="needs">Needs Windows 10 or 11 (Intel/AMD x64).</p>
       <p><a class="button" data-get="windows" href="https://github.com/PRAVEENCHOURASIA01/upfront/releases/latest/download/Upfront-Windows.exe">Download for Windows</a></p>
       <ol>
         <li>Run <b>Upfront-Windows.exe</b>.</li>
-        <li>If a blue SmartScreen warning appears, click <b>More info</b>, then <b>Run anyway</b>.</li>
+        <li>If Windows only reports an unfamiliar app, check the source before considering More info → Run anyway. Stop on threat or policy alerts.</li>
         <li>Follow the installer. Stay online, in case it needs to add Microsoft WebView2.</li>
       </ol>
     </article>
     <article class="card system" data-for="deb">
       <h3>Ubuntu and Debian</h3>
+      <p>On Wayland, add tasks inside the app. The global shortcut requires X11.</p>
       <p class="needs">Needs Ubuntu 24.04 or Debian 13, or newer, on a 64-bit Intel or AMD computer.</p>
       <p><a class="button" data-get="deb" href="https://github.com/PRAVEENCHOURASIA01/upfront/releases/latest/download/Upfront-Linux.deb">Download the .deb</a></p>
       <ol>
@@ -277,7 +278,7 @@
       <p class="needs">Needs a system from 2024 or newer, on a 64-bit Intel or AMD computer.</p>
       <p><a class="button" data-get="linux" href="https://github.com/PRAVEENCHOURASIA01/upfront/releases/latest/download/Upfront-Linux.AppImage">Download the .AppImage</a></p>
       <ol>
-        <li>Right-click <b>Upfront-Linux.AppImage</b> and open <b>Properties</b>.</li>
+        <li>If the AppImage reports a FUSE error on Ubuntu, use the .deb above. Right-click <b>Upfront-Linux.AppImage</b> and open <b>Properties</b>.</li>
         <li>Allow it to run as a program.</li>
         <li>Double-click it.</li>
       </ol>

@@ -243,16 +243,43 @@ jobs:
     if: startsWith(github.ref, 'refs/tags/v')
     needs: [mac, windows, linux]
     runs-on: ubuntu-latest
+    concurrency: release-${{ github.ref }}
     permissions:
       contents: write
+      id-token: write
+      attestations: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ github.ref_name }}
     steps:
       - uses: actions/checkout@v4
-      - run: test "$GITHUB_REF_NAME" = "v$(cat build/version)"
+        with:
+          persist-credentials: false
       - uses: actions/download-artifact@v4
         with:
-          path: out
-          merge-multiple: true
-          pattern: "[mwl]*"
-      - run: gh release create "$GITHUB_REF_NAME" out/Upfront-Mac.dmg out/Upfront-Windows.exe out/Upfront-Linux.AppImage out/Upfront-Linux.deb --title "Upfront ${GITHUB_REF_NAME#v}" --generate-notes
-        env:
-          GH_TOKEN: ${{ github.token }}
+          path: incoming
+      - name: Stage exactly the expected packages
+        run: |
+          set -euo pipefail
+          test "$TAG" = "v$(cat build/version)"
+          mkdir publish
+          for file in Upfront-Mac.dmg Upfront-Windows.exe Upfront-Linux.AppImage Upfront-Linux.deb; do
+            mapfile -t found < <(find incoming -type f -name "$file")
+            test "${#found[@]}" = 1
+            test -s "${found[0]}"
+            cp "${found[0]}" "publish/$file"
+          done
+          cd publish
+          sha256sum * > SHA256SUMS
+      - uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6
+        with:
+          subject-path: 'publish/*'
+      - name: Verify draft by downloading it again before publication
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh release create "$TAG" publish/* --draft --verify-tag --generate-notes --notes "Installation and upgrade instructions: https://praveenchourasia01.github.io/upfront/ Use the packages below, not the source archives. Back up your data and quit before upgrading."
+          gh release download "$TAG" --dir roundtrip
+          cmp publish/SHA256SUMS roundtrip/SHA256SUMS
+          (cd roundtrip && sha256sum --strict -c SHA256SUMS)
+          gh release edit "$TAG" --draft=false --latest

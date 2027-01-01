@@ -37,14 +37,18 @@ VIAddVersionKey "FileVersion" "${VERSION}"
 !insertmacro MUI_LANGUAGE "English"
 
 !macro CloseUpfront
-  nsExec::Exec 'taskkill /IM Upfront.exe'
-  Pop $0
-  ${If} $0 == 0
-    Sleep 1500
-    nsExec::Exec 'taskkill /F /IM Upfront.exe'
-    Pop $0
-    Sleep 500
-  ${EndIf}
+  IfFileExists "$INSTDIR\Upfront.exe" 0 ready
+  retry:
+    ClearErrors
+    FileOpen $0 "$INSTDIR\Upfront.exe" a
+    IfErrors locked
+    FileClose $0
+    Goto ready
+  locked:
+    MessageBox MB_RETRYCANCEL|MB_ICONEXCLAMATION "Save your work and quit Upfront, then click Retry. Check folder permissions if this continues." /SD IDCANCEL IDRETRY retry
+    SetErrorLevel 4
+    Abort
+  ready:
 !macroend
 
 Function .onInit

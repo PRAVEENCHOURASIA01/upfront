@@ -29,19 +29,23 @@ No account, no ads, no tracking.
 | Your computer | File | Needs |
 | --- | --- | --- |
 | Mac | `Upfront-Mac.dmg` | macOS 13 or newer, Apple silicon or Intel |
-| Windows | `Upfront-Windows.exe` | 64-bit Windows 10 or 11 |
+| Windows | `Upfront-Windows.exe` | Windows 10 or 11 (Intel/AMD x64) |
 | Ubuntu, Debian | `Upfront-Linux.deb` | Ubuntu 24.04 or Debian 13, or newer, on a 64-bit Intel or AMD computer |
 | Other Linux | `Upfront-Linux.AppImage` | A 64-bit Intel or AMD system from 2024 or newer |
 
 Upfront has no paid certificate, so your computer warns you the first time.
 
-**Mac:** Open the `.dmg` and drag Upfront into Applications. Open it once, and macOS will block it. Go to System Settings > Privacy & Security, click Open Anyway and enter your password.
+**Mac:** Open the `.dmg` and drag Upfront into Applications. Open it once. For an unidentified developer warning only, verify the source before considering System Settings → Privacy & Security → Open Anyway. Stop for damaged files or security blocks.
 
-**Windows:** Run the `.exe`. If a blue SmartScreen warning appears, click More info, then Run anyway.
+**Windows:** Run the `.exe`. Stay online for WebView2. Verify the source if SmartScreen reports an unfamiliar app. Stop for threat or policy alerts.
 
 **Linux (`.AppImage`):** Right-click the file, open Properties, allow it to run as a program, then double-click it.
 
 **Linux (`.deb`):** Open it with your software installer, or run `sudo apt install ./Upfront-Linux.deb`.
+
+## Upgrade or remove
+
+Export your data and quit Upfront before updating. Install the new version using the same package format. On Wayland, add tasks in the window instead of using the system shortcut. To remove the app, use Installed apps on Windows, Trash on Mac, or the system package manager for a DEB. Delete the AppImage if you used that format. Keep your data folder and linked files until you verify your backup.
 
 ## Where your data is
 
